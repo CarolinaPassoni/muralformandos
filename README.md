@@ -1,33 +1,19 @@
-# Mural dos Formandos — CEET Giuseppe Altoé
+# Site Unificado — Formandos TI 2026 (CEET Giuseppe Altoé)
 
-Pacote pronto para publicação na Vercel com o HTML original e todas as imagens do site.
+Projeto completo reunindo o **Memorial da Turma** como página inicial (`index.html`), as **12 páginas individuais dos formandos** (`formandos/*.html`) e o **Mural dos Formandos** (`mural.html`), com toda a navegação interna integrada na mesma aba.
 
-## Arquivos incluídos
+## Estrutura principal
 
-- `index.html` — página original preservada integralmente
-- `turma-placas.webp` — foto da turma com plaquinhas da formatura
-- `turma-passarela.webp` — foto da turma na passarela sobre o lago
-- `ceet.jpg` — logotipo do CEET Giuseppe Altoé
-- `qr-mural.png` — QR Code original do mural
-- `vercel.json` — configuração de site estático para a Vercel
+- `index.html` — Página inicial (**Nossa trajetória**: Início, Trajetória, Formandos, Projetos e link para o Mural)
+- `mural.html` — Página do **Mural dos formandos** (`/mural` na Vercel), com link de volta para `index.html`
+- `formandos/` — Páginas individuais dos 12 formandos, com link no menu apontando para `../mural.html`
+- `chapters/`, `portraits/`, `portraits/beca/`, `project-logos/` — Todas as fotos e logos
+- `style.css`, `app.js`, `vercel.json` — Estilos, interações e configuração da Vercel
 
-## Como publicar na Vercel
+## Como atualizar na Vercel
 
-### Opção 1 — Via terminal (mais rápido)
+Como o repositório `CarolinaPassoni/muralformandos` já está conectado à Vercel (`https://muralformandos.vercel.app/`):
 
-1. Extraia o `.zip` e abra o terminal dentro da pasta.
-2. Execute:
-   ```bash
-   npx vercel --prod
-   ```
-3. Faça login na sua conta Vercel quando solicitado e confirme as opções padrão (Framework Preset: `Other`, Output Directory: `.`).
-
-### Opção 2 — Via GitHub + Painel da Vercel
-
-1. Crie um novo repositório no GitHub e envie os arquivos desta pasta.
-2. Acesse [vercel.com/new](https://vercel.com/new), importe o repositório e clique em **Deploy**.
-
-## Pontos para ajustar depois
-
-- **Seção de mensagens (`#mensagens`)**: o link `/signin-with-chatgpt` é exclusivo do ChatGPT Sites e retornará 404 na Vercel até ser substituído (ex.: Firebase Firestore, formulário externo ou outro backend).
-- **QR Code (`qr-mural.png`)**: substitua a imagem após o deploy caso queira que o QR Code aponte para o novo endereço `.vercel.app`.
+1. Extraia este `.zip`.
+2. Substitua os arquivos do repositório `muralformandos` no GitHub por todo o conteúdo desta pasta (mantendo as subpastas `formandos/`, `chapters/`, `portraits/` e `project-logos/`).
+3. Assim que o envio (`push` ou upload) for feito na branch `main`, a Vercel atualizará automaticamente `https://muralformandos.vercel.app/`.
